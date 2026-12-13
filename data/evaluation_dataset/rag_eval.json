@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "question": "How long is the money-back refund window?",
+      "expected_document": "returns_policy.pdf",
+      "expected_page": 2,
+      "expected_answer": "Eligible subscriptions have a 30-day money-back refund window from the purchase date.",
+      "expected_facts": ["30-day refund window", "purchase date"]
+    },
+    {
+      "question": "How can a customer reset an account password?",
+      "expected_document": "account_access.docx",
+      "expected_page": null,
+      "expected_answer": "Choose Forgot password on the sign-in page and follow the emailed instructions.",
+      "expected_facts": ["Forgot password", "sign-in page", "emailed instructions"]
+    },
+    {
+      "question": "On what day are monthly invoices issued?",
+      "expected_document": "billing_guide.pdf",
+      "expected_page": 3,
+      "expected_answer": "Monthly subscription invoices are issued on the first calendar day of each month.",
+      "expected_facts": ["first calendar day", "each month"]
+    },
+    {
+      "question": "Where can a customer check the status of a shipment?",
+      "expected_document": "shipping_faq.pdf",
+      "expected_page": 1,
+      "expected_answer": "Use the tracking link in the shipping confirmation email to check shipment status and estimated delivery.",
+      "expected_facts": ["tracking link", "shipping confirmation email"]
+    }
+  ]
+}

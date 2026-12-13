@@ -1,0 +1,50 @@
+﻿# Virtual environment
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Testing and coverage
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Application data
+*.db
+*.sqlite
+*.sqlite3
+data/uploads/
+data/processed/
+
+# Vector database storage
+qdrant_storage/
+data/qdrant/
+
+# Logs
+logs/
+*.log
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Model files
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# Temporary files
+*.tmp
+*.bak

@@ -1,0 +1,74 @@
+services:
+  api:
+    build:
+      context: .
+    command:
+      - python
+      - -m
+      - uvicorn
+      - backend.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    env_file:
+      - .env
+    environment:
+      APP_ENV: development
+      DEBUG: "false"
+      DATABASE_URL: sqlite:////app/data/customermind.db
+      QDRANT_MODE: local
+      QDRANT_PATH: /app/data/qdrant
+      HOME: /home/customermind
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    volumes:
+      - app-data:/app/data
+      - model-cache:/home/customermind/.cache
+    ports:
+      - "127.0.0.1:8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3).read()"
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+    command:
+      - python
+      - -m
+      - streamlit
+      - run
+      - frontend/app.py
+      - --server.address
+      - 0.0.0.0
+      - --server.port
+      - "8501"
+      - --server.headless
+      - "true"
+      - --browser.gatherUsageStats
+      - "false"
+    env_file:
+      - .env
+    environment:
+      CUSTOMERMIND_API_URL: http://api:8000/api
+      CUSTOMERMIND_API_TOKEN: ${API_ACCESS_TOKEN:-}
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8501:8501"
+    restart: unless-stopped
+
+volumes:
+  app-data:
+  model-cache:
